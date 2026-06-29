@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Squid Hack Countdown</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+      radial-gradient(circle at top,#ff007744,transparent 30%),
+      radial-gradient(circle at bottom,#ff007722,transparent 25%);
+      z-index:-1;
+    }
+
+    .container{
+      min-height:100vh;
+      padding:40px 8%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .card{
+      width:100%;
+      max-width:1400px;
+      border:1px solid #ff0077;
+      background:#0b0b0b;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 0 40px #ff007766;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+
+    /* LEFT */
+
+    .left{
+      padding:60px;
+      position:relative;
+    }
+
+    .logo{
+      color:#ff0077;
+      font-size:14px;
+      margin-bottom:25px;
+      letter-spacing:3px;
+    }
+
+    .title{
+      font-size:75px;
+      line-height:80px;
+      font-weight:800;
+      color:white;
+      text-shadow:0 0 20px #ff0077;
+    }
+
+    .title span{
+      color:#ff0077;
+    }
+
+    .subtitle{
+      margin-top:20px;
+      color:#aaa;
+      letter-spacing:3px;
+      font-size:15px;
+    }
+
+    .countdown-box{
+      margin-top:50px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .time{
+      width:120px;
+      height:120px;
+      border:2px solid #ff0077;
+      border-radius:20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:#111;
+      box-shadow:0 0 25px #ff007744;
+    }
+
+    .time h2{
+      font-size:42px;
+      color:#ff0077;
+    }
+
+    .time p{
+      margin-top:10px;
+      font-size:12px;
+      color:#ccc;
+      letter-spacing:2px;
+    }
+
+    .details{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    .detail-box{
+      border:1px solid #333;
+      padding:20px;
+      border-radius:18px;
+      background:#101010;
+    }
+
+    .detail-box h4{
+      color:#ff0077;
+      margin-bottom:10px;
+      font-size:14px;
+    }
+
+    .detail-box p{
+      color:#ddd;
+      line-height:28px;
+      font-size:14px;
+    }
+
+    /* RIGHT */
+
+    .right{
+      position:relative;
+      background:
+      linear-gradient(to bottom,#111,#050505);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:50px;
+    }
+
+    .guard{
+      width:100%;
+      max-width:500px;
+      filter:drop-shadow(0 0 40px #ff0077);
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0px);}
+    }
+
+    .register-box{
+      position:absolute;
+      bottom:40px;
+      right:40px;
+      background:#111;
+      border:2px solid #ff0077;
+      border-radius:20px;
+      padding:20px;
+      text-align:center;
+      box-shadow:0 0 30px #ff007744;
+    }
+
+    .register-box h3{
+      color:#ff0077;
+      margin-bottom:15px;
+      font-size:18px;
+    }
+
+    .qr{
+      width:150px;
+      height:150px;
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .qr img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .register-btn{
+      margin-top:15px;
+      display:inline-block;
+      padding:12px 20px;
+      background:#ff0077;
+      color:white;
+      text-decoration:none;
+      border-radius:30px;
+      font-size:13px;
+      transition:.3s;
+    }
+
+    .register-btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 25px #ff0077;
+    }
+
+    .footer{
+      position:absolute;
+      bottom:15px;
+      left:50%;
+      transform:translateX(-50%);
+      color:#666;
+      font-size:12px;
+      letter-spacing:4px;
+    }
+
+    @media(max-width:1000px){
+
+      .card{
+        grid-template-columns:1fr;
+      }
+
+      .title{
+        font-size:55px;
+        line-height:60px;
+      }
+
+      .left{
+        padding:40px;
+      }
+
+      .right{
+        min-height:700px;
+      }
+
+      .register-box{
+        position:relative;
+        right:auto;
+        bottom:auto;
+        margin-top:30px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <div class="logo">
+        ○ △ □ &nbsp; SCYP CLUB
+      </div>
+
+      <h1 class="title">
+        SQUID <br>
+        <span>HACK</span>
+      </h1>
+
+      <p class="subtitle">
+        THE GAME BEGINS IN...
+      </p>
+
+      <!-- COUNTDOWN -->
+
+      <div class="countdown-box">
+
+        <div class="time">
+          <h2 id="days">00</h2>
+          <p>DAYS</p>
+        </div>
+
+        <div class="time">
+          <h2 id="hours">00</h2>
+          <p>HOURS</p>
+        </div>
+
+        <div class="time">
+          <h2 id="minutes">00</h2>
+          <p>MINUTES</p>
+        </div>
+
+        <div class="time">
+          <h2 id="seconds">00</h2>
+          <p>SECONDS</p>
+        </div>
+
+      </div>
+
+      <!-- DETAILS -->
+
+      <div class="details">
+
+        <div class="detail-box">
+          <h4>DATE</h4>
+          <p>1 August 2026</p>
+        </div>
+
+        <div class="detail-box">
+          <h4>VENUE</h4>
+          <p>M Block<br>SAGE University Indore</p>
+        </div>
+
+        <div class="detail-box">
+          <h4>TEAM SIZE</h4>
+          <p>1 - 4 Members</p>
+        </div>
+
+        <div class="detail-box">
+          <h4>PRIZE POOL</h4>
+          <p>₹1,10,000</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <img
+      src="suid3.jpeg"
+      class="guard">
+
+      <!-- REGISTER -->
+
+      <div class="register-box">
+
+        <h3>REGISTER NOW →</h3>
+
+        <div class="qr">
+
+          <!-- QR IMAGE -->
+          <img src="qr.jpeg">
+
+        </div>
+
+        <a href="https://unstop.com/p/squidhack-sage-university-sageu-indore-madhya-pradesh-1703351" class="register-btn">
+          JOIN THE GAME
+        </a>
+
+      </div>
+
+      <div class="footer">
+        SURVIVE • CODE • WIN
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  const targetDate = new Date("August 1, 2026 00:00:00").getTime();
+
+  const timer = setInterval(function(){
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24))
+    / (1000 * 60 * 60));
+
+    const minutes = Math.floor((distance % (1000 * 60 * 60))
+    / (1000 * 60));
+
+    const seconds = Math.floor((distance % (1000 * 60))
+    / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+  },1000);
+
+</script>
+
+</body>
+</html>
